@@ -1,4 +1,4 @@
-  enabled_cloudwatch_logs_exports     = ["audit"]
+  enabled_cloudwatch_logs_exports     = var.env == "prod" ? ["audit"] : []
 
 module "mve_db_audit_log_group" {
   count             = var.env == "prod" ? 1 : 0
